@@ -89,18 +89,18 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="mt-24 md:mt-36 border-y border-stone py-10 md:py-14 overflow-hidden bg-bone">
+        <div className="mt-24 md:mt-36 border-y border-stone py-6 overflow-hidden">
           <div className="marquee-track">
             {[...Array(2)].map((_, k) => (
-              <div key={k} className="flex items-center gap-14 px-6 font-serif text-3xl md:text-5xl text-espresso whitespace-nowrap">
-                <span>Custom ERP</span><span className="w-2 h-2 bg-lime rounded-full" />
-                <span className="italic text-terracotta">AI Customer Service</span><span className="w-2 h-2 bg-lime rounded-full" />
-                <span>Automated Trading</span><span className="w-2 h-2 bg-lime rounded-full" />
-                <span className="italic text-terracotta">Forecasting Engines</span><span className="w-2 h-2 bg-lime rounded-full" />
-                <span>CRM Automation</span><span className="w-2 h-2 bg-lime rounded-full" />
-                <span className="italic text-terracotta">Operational Intelligence</span><span className="w-2 h-2 bg-lime rounded-full" />
-                <span>Data Pipelines</span><span className="w-2 h-2 bg-lime rounded-full" />
-                <span className="italic text-terracotta">Creative & Social AI</span><span className="w-2 h-2 bg-lime rounded-full" />
+              <div key={k} className="flex items-center gap-12 px-6 font-mono text-[11px] uppercase tracking-[0.28em] text-umber whitespace-nowrap">
+                <span>Custom ERP</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>AI Customer Service</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Automated Trading</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Forecasting Engines</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>CRM Automation</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Operational Intelligence</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Data Pipelines</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Creative & Social AI</span><span className="w-1 h-1 bg-lime rounded-full" />
               </div>
             ))}
           </div>
