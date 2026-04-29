@@ -19,12 +19,12 @@ const PROBLEMS = [
 ];
 
 const SOLUTIONS = [
-  { t: "Custom ERP & Automation", stat: "30%", unit: "drop in ops cost" },
-  { t: "AI Customer Service", stat: "80%", unit: "tier-1 queries handled" },
-  { t: "Marketing & Sales AI", stat: "300%", unit: "avg. automation ROI" },
-  { t: "Operations & Logistics", stat: "50%", unit: "inventory cost cut" },
-  { t: "Data Analytics", stat: "25%", unit: "faster decisions" },
-  { t: "Social & Creatives", stat: "40%", unit: "higher conversion" },
+  { t: "Custom ERP & Automation", stat: "30%", unit: "drop in ops cost", solves: "Spreadsheet chaos, manual purchase flows, no single source of truth." },
+  { t: "AI Customer Service", stat: "80%", unit: "tier-1 queries handled", solves: "Support backlogs, slow response times, generic SaaS bots that miss context." },
+  { t: "Marketing & Sales AI", stat: "300%", unit: "avg. automation ROI", solves: "Leaky pipelines, inconsistent follow-ups, attribution you don't trust." },
+  { t: "Operations & Logistics", stat: "50%", unit: "inventory cost cut", solves: "Demand forecasting by gut feel, route inefficiencies, hidden anomalies." },
+  { t: "Data Analytics", stat: "25%", unit: "faster decisions", solves: "Reports that nobody opens, conflicting numbers, no semantic layer." },
+  { t: "Social & Creatives", stat: "40%", unit: "higher conversion", solves: "Marketing velocity stuck behind product, generic creative, slow A/B." },
 ];
 
 const PORTFOLIO = [
@@ -45,7 +45,7 @@ export default function Home() {
     <div data-testid="home-page">
       <section data-testid="home-hero" className="relative pt-32 md:pt-44 pb-24 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-          <FunnelTag stage="An AI consultancy" />
+          <FunnelTag stage="An engineer-led AI consultancy" />
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -89,21 +89,50 @@ export default function Home() {
           </motion.div>
         </div>
 
-        <div className="mt-24 md:mt-36 border-y border-stone py-6 overflow-hidden">
+        <div className="mt-24 md:mt-36 border-y border-stone py-10 md:py-14 overflow-hidden bg-bone">
           <div className="marquee-track">
             {[...Array(2)].map((_, k) => (
-              <div key={k} className="flex items-center gap-12 px-6 font-mono text-[11px] uppercase tracking-[0.28em] text-umber whitespace-nowrap">
-                <span>Custom ERP</span><span className="w-1 h-1 bg-lime rounded-full" />
-                <span>AI Customer Service</span><span className="w-1 h-1 bg-lime rounded-full" />
-                <span>Automated Trading</span><span className="w-1 h-1 bg-lime rounded-full" />
-                <span>Forecasting Engines</span><span className="w-1 h-1 bg-lime rounded-full" />
-                <span>CRM Automation</span><span className="w-1 h-1 bg-lime rounded-full" />
-                <span>Operational Intelligence</span><span className="w-1 h-1 bg-lime rounded-full" />
-                <span>Data Pipelines</span><span className="w-1 h-1 bg-lime rounded-full" />
-                <span>Creative & Social AI</span><span className="w-1 h-1 bg-lime rounded-full" />
+              <div key={k} className="flex items-center gap-14 px-6 font-serif text-3xl md:text-5xl text-espresso whitespace-nowrap">
+                <span>Custom ERP</span><span className="w-2 h-2 bg-lime rounded-full" />
+                <span className="italic text-terracotta">AI Customer Service</span><span className="w-2 h-2 bg-lime rounded-full" />
+                <span>Automated Trading</span><span className="w-2 h-2 bg-lime rounded-full" />
+                <span className="italic text-terracotta">Forecasting Engines</span><span className="w-2 h-2 bg-lime rounded-full" />
+                <span>CRM Automation</span><span className="w-2 h-2 bg-lime rounded-full" />
+                <span className="italic text-terracotta">Operational Intelligence</span><span className="w-2 h-2 bg-lime rounded-full" />
+                <span>Data Pipelines</span><span className="w-2 h-2 bg-lime rounded-full" />
+                <span className="italic text-terracotta">Creative & Social AI</span><span className="w-2 h-2 bg-lime rounded-full" />
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section data-testid="home-problems" className="relative bg-espresso text-bone py-28 md:py-40 overflow-hidden">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
+          <FunnelTag stage="01 / Problems" />
+          <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] max-w-4xl">
+            Why most AI projects stall <span className="italic text-lime">before</span> they ship.
+          </h2>
+          <p className="mt-6 max-w-xl text-bone/70 text-lg">
+            The technology is usually fine. The way the work is scoped, priced, and managed is where things quietly go wrong. These are the four we see most often.
+          </p>
+
+          <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-px bg-soil">
+            {PROBLEMS.map((p, i) => (
+              <div key={p.k} data-testid={`problem-${i + 1}`} className="bg-espresso p-10 md:p-14 group hover:bg-soil transition-colors">
+                <div className="flex items-baseline gap-4">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-bone/40">0{i + 1}</span>
+                  <div className="h-px flex-1 bg-bone/15 group-hover:bg-lime transition-colors" />
+                </div>
+                <h3 className="mt-6 font-serif text-3xl md:text-4xl">{p.k}</h3>
+                <p className="mt-4 text-bone/70 text-lg leading-relaxed max-w-md">{p.p}</p>
+              </div>
+            ))}
+          </div>
+
+          <Link to="/problems" className="mt-14 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-lime hover:text-bone transition-colors link-lime">
+            Read the full diagnosis <ArrowRight size={14} />
+          </Link>
         </div>
       </section>
 
@@ -111,7 +140,7 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16">
             <div className="md:col-span-5">
-              <FunnelTag stage="01 / Our Process" />
+              <FunnelTag stage="02 / Our Process" />
               <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
                 How we actually <span className="italic text-terracotta">run an engagement.</span>
               </h2>
@@ -142,35 +171,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-testid="home-problems" className="relative bg-espresso text-bone py-28 md:py-40 overflow-hidden">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
-          <FunnelTag stage="02 / Problems" />
-          <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] max-w-4xl">
-            Why most AI projects stall <span className="italic text-lime">before</span> they ship.
-          </h2>
-          <p className="mt-6 max-w-xl text-bone/70 text-lg">
-            The technology is usually fine. The way the work is scoped, priced, and managed is where things quietly go wrong. These are the four we see most often.
-          </p>
-
-          <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-px bg-soil">
-            {PROBLEMS.map((p, i) => (
-              <div key={p.k} data-testid={`problem-${i + 1}`} className="bg-espresso p-10 md:p-14 group hover:bg-soil transition-colors">
-                <div className="flex items-baseline gap-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-bone/40">0{i + 1}</span>
-                  <div className="h-px flex-1 bg-bone/15 group-hover:bg-lime transition-colors" />
-                </div>
-                <h3 className="mt-6 font-serif text-3xl md:text-4xl">{p.k}</h3>
-                <p className="mt-4 text-bone/70 text-lg leading-relaxed max-w-md">{p.p}</p>
-              </div>
-            ))}
-          </div>
-
-          <Link to="/problems" className="mt-14 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-lime hover:text-bone transition-colors link-lime">
-            Read the full diagnosis <ArrowRight size={14} />
-          </Link>
-        </div>
-      </section>
-
       <section data-testid="home-solutions" className="relative py-28 md:py-36 border-b border-stone">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16">
@@ -197,6 +197,10 @@ export default function Home() {
                 </div>
                 <div className="text-umber text-sm uppercase tracking-wider mt-2">{s.unit}</div>
                 <h3 className="mt-8 font-serif text-2xl text-espresso">{s.t}</h3>
+                <div className="mt-4 pt-4 border-t border-stone">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-terracotta mb-2">Solves</div>
+                  <p className="text-umber text-sm leading-relaxed">{s.solves}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -286,44 +290,65 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-testid="home-patents" className="relative py-28 md:py-36 bg-sand overflow-hidden">
+      <section data-testid="home-credentials" className="relative py-28 md:py-36 bg-sand overflow-hidden">
         <div className="absolute inset-0 opacity-[0.06] mix-blend-multiply pointer-events-none">
           <img src={PATENT_IMG} alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
-          <FunnelTag stage="06 / Patents" />
+          <FunnelTag stage="06 / Team Credentials" />
           <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] text-espresso max-w-5xl">
-            A granted patent is the clearest <span className="italic">technical validation</span> you can ask for.
+            The credentials behind <span className="italic text-terracotta">every line of code.</span>
           </h2>
+          <p className="mt-6 max-w-2xl text-lg text-umber leading-relaxed">
+            Loam is intentionally small, and intentionally senior. Every engagement is led by an engineer with a decade of Silicon Valley work and a U.S. patent to his name. No juniors learning on your time, no offshore handoffs.
+          </p>
+
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-stone border border-stone">
+            {[
+              { k: "Years of Engineering", v: "10+" },
+              { k: "Geographies", v: "SV · IN" },
+              { k: "U.S. Patents", v: "1 Granted" },
+              { k: "Production Systems", v: "Shipped" },
+              { k: "Industries Covered", v: "6+" },
+              { k: "Team Size", v: "Founder-led" },
+              { k: "Response Time", v: "< 24 hr" },
+              { k: "Standards", v: "Silicon Valley" },
+            ].map((i) => (
+              <div key={i.k} className="bg-bone p-6 md:p-8">
+                <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-umber">{i.k}</div>
+                <div className="mt-3 font-serif text-2xl md:text-3xl text-espresso leading-tight">{i.v}</div>
+              </div>
+            ))}
+          </div>
+
           <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-10">
-            <div className="md:col-span-5">
-              <p className="text-lg text-umber leading-relaxed">
-                The architecture behind Loam&apos;s work is protected by a U.S. patent. It took over eighteen months of examination for the Patent Office to agree the engineering was novel, which is a harder bar to clear than any marketing claim.
-              </p>
+            <div className="md:col-span-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-terracotta">Why this matters</div>
+              <h3 className="mt-4 font-serif text-3xl md:text-4xl leading-tight text-espresso">
+                A granted patent is the cleanest filter you can apply.
+              </h3>
               <p className="mt-5 text-lg text-umber leading-relaxed">
-                For you, it means you are building on a defensible technical asset, not a thin wrapper around someone else&apos;s APIs.
+                The AI consulting market is full of thin wrappers around the same APIs. A U.S. patent means the U.S. Patent Office, after eighteen months of examination, agreed the underlying architecture is genuinely novel. That is harder to fake than any case study.
               </p>
             </div>
-            <div className="md:col-span-6 md:col-start-7 grid grid-cols-2 gap-px bg-stone border border-stone">
-              {[
-                { k: "U.S. Patent", v: "Holder" },
-                { k: "IP Domain", v: "AI Architecture" },
-                { k: "Founder-led", v: "Engineering" },
-                { k: "Standards", v: "Silicon Valley" },
-              ].map((i) => (
-                <div key={i.k} className="bg-bone p-6">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-umber">{i.k}</div>
-                  <div className="mt-3 font-serif text-2xl text-espresso">{i.v}</div>
-                </div>
-              ))}
+            <div className="md:col-span-5 md:col-start-8 border-l-2 border-lime pl-6 self-center">
+              <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-umber">From the founder</div>
+              <p className="mt-3 font-serif italic text-2xl md:text-3xl leading-[1.15] text-espresso">
+                You talk to me on the discovery call, the architecture call, and at 2am when something breaks. That is the product.
+              </p>
+              <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.28em] text-umber">Suhail Barot · Founder</div>
             </div>
           </div>
+
           <div className="mt-14 flex flex-wrap gap-4">
             <Link to="/patents" className="inline-flex items-center gap-2 border border-espresso text-espresso px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
-              Why this matters <ArrowRight size={14} />
+              See the U.S. Patent <ArrowRight size={14} />
+            </Link>
+            <Link to="/about" className="inline-flex items-center gap-2 border border-espresso text-espresso px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
+              Read the founder story <ArrowRight size={14} />
             </Link>
             <button
-              data-testid="patents-discovery-cta"
+              data-testid="credentials-discovery-cta"
               onClick={() => setLeadOpen(true)}
               className="group inline-flex items-center gap-3 bg-espresso text-bone px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-terracotta transition-colors"
             >
