@@ -1,5 +1,5 @@
 export const CALENDLY_URL =
-  import.meta.env.VITE_CALENDLY_URL || "https://calendly.com/loam-ai/discovery-call";
+  import.meta.env.VITE_CALENDLY_URL || "https://calendly.com/suhail-loam/30min";
 export const FOUNDER_EMAIL =
   import.meta.env.VITE_FOUNDER_EMAIL || "suhail@loam.ai";
 

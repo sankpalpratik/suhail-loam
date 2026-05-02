@@ -9,7 +9,17 @@ const SiteContext = createContext({
 });
 
 export function SiteProvider({ children }) {
-  const [leadOpen, setLeadOpen] = useState(false);
+  const [leadOpen, setLeadOpenState] = useState(false);
+
+  // Every "Schedule a Discovery Call" CTA across the app calls setLeadOpen(true).
+  // Route those clicks straight to Calendly in a new tab.
+  const setLeadOpen = (v) => {
+    if (v) {
+      window.open(CALENDLY_URL, "_blank", "noopener,noreferrer");
+      return;
+    }
+    setLeadOpenState(false);
+  };
 
   return (
     <SiteContext.Provider
