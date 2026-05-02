@@ -1,7 +1,7 @@
 export const CALENDLY_URL =
   import.meta.env.VITE_CALENDLY_URL || "https://calendly.com/loam-ai/discovery-call";
 export const FOUNDER_EMAIL =
-  import.meta.env.VITE_FOUNDER_EMAIL || "hello@loam.ai";
+  import.meta.env.VITE_FOUNDER_EMAIL || "suhail@loam.ai";
 
 const LEADS_KEY = "loam_leads";
 
