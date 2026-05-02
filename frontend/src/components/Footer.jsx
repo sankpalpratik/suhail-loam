@@ -45,7 +45,7 @@ export default function Footer() {
                   {founderEmail}
                 </a>
               </li>
-              <li className="text-bone/60 text-sm">Mumbai · Silicon Valley</li>
+              <li className="text-bone/60 text-sm">Mumbai</li>
             </ul>
           </div>
         </div>
