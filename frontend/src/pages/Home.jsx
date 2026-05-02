@@ -30,13 +30,33 @@ const SOLUTIONS = [
 const PROSPECT_PROBLEMS = [...SOLUTIONS].reverse();
 
 const PORTFOLIO = [
-  { tag: "Manufacturing · Family-Owned", title: "AI-Powered ERP + Forecasting", body: "Built a custom ERP for a jewellery manufacturer, with predictive inventory forecasting, replacing a stack of spreadsheets and informal WhatsApp orders." },
-  { tag: "FinTech · Algorithmic", title: "Automated Trading Platform", body: "Delivered an automated trading platform for a private finance firm, with custom strategies, real time analytics, and a unified risk dashboard." },
-  { tag: "E-Commerce · 300+ Brands", title: "All-in-One SaaS Dashboard", body: "Built a single dashboard that brought inventory, sales, and CRM together for an operator managing more than 300 eco-friendly brands." },
-  { tag: "Import-Export · B2B", title: "CRM & Sales Automation", body: "Created a CRM and sales automation system for a family-run lab goods business, covering follow-ups, quotations, and pipeline reporting." },
+  {
+    tag: "Manufacturing · Family-Owned",
+    title: "AI-Powered ERP + Forecasting",
+    body: "Built a custom ERP for a jewellery manufacturer, with predictive inventory forecasting, replacing a stack of spreadsheets and informal WhatsApp orders.",
+    img: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+  },
+  {
+    tag: "FinTech · Algorithmic",
+    title: "Automated Trading Platform",
+    body: "Delivered an automated trading platform for a private finance firm, with custom strategies, real time analytics, and a unified risk dashboard.",
+    img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+  },
+  {
+    tag: "E-Commerce · 300+ Brands",
+    title: "All-in-One SaaS Dashboard",
+    body: "Built a single dashboard that brought inventory, sales, and CRM together for an operator managing more than 300 eco-friendly brands.",
+    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+  },
+  {
+    tag: "Import-Export · B2B",
+    title: "CRM & Sales Automation",
+    body: "Created a CRM and sales automation system for a family-run lab goods business, covering follow-ups, quotations, and pipeline reporting.",
+    img: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+  },
 ];
 
-const PORTFOLIO_IMG = "https://images.unsplash.com/photo-1588847021877-29037eb00cb3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400";
+const PORTFOLIO_IMG = "https://images.unsplash.com/photo-1611652022419-a9419f74343d?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400";
 const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_green-trust/artifacts/lpinmwpz_ff3204e0-e7c5-4795-954a-1b8ea968ee5b~1.jpg";
 const PATENT_IMG = "https://images.unsplash.com/photo-1567886443095-e03ddfbbff0f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 
@@ -267,7 +287,7 @@ export default function Home() {
             {PORTFOLIO.map((c, i) => (
               <div key={c.title} data-testid={`portfolio-${i + 1}`} className="group relative bg-bone border border-stone p-8 md:p-10 hover:border-terracotta transition-colors">
                 <div className="aspect-[16/9] w-full overflow-hidden border border-stone mb-8 relative grain">
-                  <img src={PORTFOLIO_IMG} alt={c.title} className="w-full h-full object-cover opacity-85 group-hover:scale-[1.03] transition-transform duration-700" />
+                  <img src={c.img} alt={c.title} className="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-700" />
                   <div className="absolute top-4 left-4 bg-bone text-espresso px-3 py-1 text-[10px] uppercase tracking-[0.22em]">
                     {c.tag}
                   </div>
