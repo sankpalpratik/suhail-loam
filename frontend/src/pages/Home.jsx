@@ -291,58 +291,45 @@ export default function Home() {
       </section>
 
       <section data-testid="home-about" className="relative py-28 md:py-36 border-b border-stone">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-          <div className="md:col-span-5">
-            <div className="aspect-[4/5] w-full overflow-hidden border border-stone relative grain">
-              <img src={FOUNDER_IMG} alt="Suhail Barot, Founder" className="w-full h-full object-cover grayscale contrast-105" />
-              <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-espresso/60 to-transparent text-bone">
-                <div className="font-mono text-[10px] uppercase tracking-[0.28em] opacity-80">Founder / Engineer</div>
-                <div className="font-serif text-2xl mt-1">Suhail Barot</div>
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+            <div className="md:col-span-5">
+              <div className="aspect-[4/5] w-full overflow-hidden border border-stone relative grain">
+                <img src={FOUNDER_IMG} alt="Suhail Barot, Founder" className="w-full h-full object-cover grayscale contrast-105" />
+                <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-espresso/60 to-transparent text-bone">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.28em] opacity-80">Founder / Engineer</div>
+                  <div className="font-serif text-2xl mt-1">Suhail Barot</div>
+                </div>
               </div>
             </div>
+            <div className="md:col-span-6 md:col-start-7">
+              <FunnelTag stage="06 / About" />
+              <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
+                Ten years of engineering, <span className="italic text-terracotta">one founder.</span>
+              </h2>
+              <p className="mt-8 text-lg text-umber leading-relaxed">
+                Suhail is not a generalist consultant. He spent a decade shipping production systems across Silicon Valley, from early stage startups to enterprise platforms. Loam is where he now brings that same standard of work to growing businesses in India, at a fraction of Valley pricing.
+              </p>
+              <ul className="mt-10 space-y-4 text-base">
+                {[
+                  "Over ten years across Silicon Valley startups and enterprise platforms",
+                  "U.S. Patent Holder for novel work in AI system architecture",
+                  "An AI-native stack that lets a small team move like a much larger one",
+                  "Direct founder access, no account managers, no handoffs between teams",
+                ].map((t, i) => (
+                  <li key={i} className="flex items-start gap-4">
+                    <span className="mt-2 w-[6px] h-[6px] bg-lime rounded-full flex-shrink-0" />
+                    <span className="text-espresso">{t}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link to="/about" className="mt-10 link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
+                The full story <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <FunnelTag stage="06 / About" />
-            <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
-              Ten years of engineering, <span className="italic text-terracotta">one founder.</span>
-            </h2>
-            <p className="mt-8 text-lg text-umber leading-relaxed">
-              Suhail is not a generalist consultant. He spent a decade shipping production systems across Silicon Valley, from early stage startups to enterprise platforms. Loam is where he now brings that same standard of work to growing businesses in India, at a fraction of Valley pricing.
-            </p>
-            <ul className="mt-10 space-y-4 text-base">
-              {[
-                "Over ten years across Silicon Valley startups and enterprise platforms",
-                "U.S. Patent Holder for novel work in AI system architecture",
-                "An AI-native stack that lets a small team move like a much larger one",
-                "Direct founder access, no account managers, no handoffs between teams",
-              ].map((t, i) => (
-                <li key={i} className="flex items-start gap-4">
-                  <span className="mt-2 w-[6px] h-[6px] bg-lime rounded-full flex-shrink-0" />
-                  <span className="text-espresso">{t}</span>
-                </li>
-              ))}
-            </ul>
-            <Link to="/about" className="mt-10 link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
-              The full story <ArrowRight size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
 
-      <section data-testid="home-credentials" className="relative py-28 md:py-36 bg-sand overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.06] mix-blend-multiply pointer-events-none">
-          <img src={PATENT_IMG} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
-          <FunnelTag stage="07 / Team Credentials" />
-          <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] text-espresso max-w-5xl">
-            The credentials behind <span className="italic text-terracotta">every line of code.</span>
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg text-umber leading-relaxed">
-            Loam is intentionally small, and intentionally senior. Every engagement is led by an engineer with a decade of Silicon Valley work and a U.S. patent to his name. No juniors learning on your time, no offshore handoffs.
-          </p>
-
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-stone border border-stone">
+          <div className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 gap-px bg-stone border border-stone">
             {[
               { k: "Years of Engineering", v: "10+" },
               { k: "Geographies", v: "SV · IN" },
@@ -359,6 +346,21 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section data-testid="home-credentials" className="relative py-28 md:py-36 bg-sand overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.06] mix-blend-multiply pointer-events-none">
+          <img src={PATENT_IMG} alt="" className="w-full h-full object-cover" />
+        </div>
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
+          <FunnelTag stage="07 / Team Credentials" />
+          <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] text-espresso max-w-5xl">
+            The credentials behind <span className="italic text-terracotta">every line of code.</span>
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg text-umber leading-relaxed">
+            Loam is intentionally small, and intentionally senior. Every engagement is led by an engineer with a decade of Silicon Valley work and a U.S. patent to his name. No juniors learning on your time, no offshore handoffs.
+          </p>
 
           <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-10">
             <div className="md:col-span-6">
