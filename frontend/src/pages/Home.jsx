@@ -90,6 +90,23 @@ export default function Home() {
             </Link>
           </motion.div>
         </div>
+
+        <div className="mt-24 md:mt-36 border-y border-stone py-6 overflow-hidden">
+          <div className="marquee-track">
+            {[...Array(2)].map((_, k) => (
+              <div key={k} className="flex items-center gap-12 px-6 font-mono text-[11px] uppercase tracking-[0.28em] text-umber whitespace-nowrap">
+                <span>Custom ERP</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>AI Customer Service</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Automated Trading</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Forecasting Engines</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>CRM Automation</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Operational Intelligence</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Data Pipelines</span><span className="w-1 h-1 bg-lime rounded-full" />
+                <span>Creative & Social AI</span><span className="w-1 h-1 bg-lime rounded-full" />
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section data-testid="home-prospect-problems" className="relative py-28 md:py-36 border-b border-stone">
@@ -273,11 +290,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-testid="home-about" className="relative py-28 md:py-36 bg-sand overflow-hidden border-b border-stone">
-        <div className="absolute inset-0 opacity-[0.04] mix-blend-multiply pointer-events-none">
-          <img src={PATENT_IMG} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+      <section data-testid="home-about" className="relative py-28 md:py-36 border-b border-stone">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
           <div className="md:col-span-5">
             <div className="aspect-[4/5] w-full overflow-hidden border border-stone relative grain">
               <img src={FOUNDER_IMG} alt="Suhail Barot, Founder" className="w-full h-full object-cover grayscale contrast-105" />
@@ -308,66 +322,78 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <Link to="/about" className="mt-10 link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
+              The full story <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section data-testid="home-credentials" className="relative py-28 md:py-36 bg-sand overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.06] mix-blend-multiply pointer-events-none">
+          <img src={PATENT_IMG} alt="" className="w-full h-full object-cover" />
+        </div>
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
+          <FunnelTag stage="07 / Team Credentials" />
+          <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] text-espresso max-w-5xl">
+            The credentials behind <span className="italic text-terracotta">every line of code.</span>
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg text-umber leading-relaxed">
+            Loam is intentionally small, and intentionally senior. Every engagement is led by an engineer with a decade of Silicon Valley work and a U.S. patent to his name. No juniors learning on your time, no offshore handoffs.
+          </p>
+
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-px bg-stone border border-stone">
+            {[
+              { k: "Years of Engineering", v: "10+" },
+              { k: "Geographies", v: "SV · IN" },
+              { k: "U.S. Patents", v: "1 Granted" },
+              { k: "Production Systems", v: "Shipped" },
+              { k: "Industries Covered", v: "6+" },
+              { k: "Team Size", v: "Founder-led" },
+              { k: "Response Time", v: "< 24 hr" },
+              { k: "Standards", v: "Silicon Valley" },
+            ].map((i) => (
+              <div key={i.k} className="bg-bone p-6 md:p-8">
+                <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-umber">{i.k}</div>
+                <div className="mt-3 font-serif text-2xl md:text-3xl text-espresso leading-tight">{i.v}</div>
+              </div>
+            ))}
           </div>
 
-          <div className="md:col-span-12 mt-16 md:mt-20 pt-12 md:pt-16 border-t border-stone">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-end mb-10">
-              <div className="md:col-span-7">
-                <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-terracotta">The credentials behind every line of code</div>
-                <h3 className="mt-4 font-serif text-4xl md:text-5xl leading-[0.95] text-espresso">
-                  Senior, by design. <span className="italic">Small,</span> on purpose.
-                </h3>
-              </div>
-              <div className="md:col-span-5">
-                <p className="text-base text-umber leading-relaxed">
-                  Loam is intentionally small, and intentionally senior. No juniors learning on your time, no offshore handoffs, no account managers in the loop.
-                </p>
-              </div>
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-10">
+            <div className="md:col-span-6">
+              <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-terracotta">Why this matters</div>
+              <h3 className="mt-4 font-serif text-3xl md:text-4xl leading-tight text-espresso">
+                A granted patent is the cleanest filter you can apply.
+              </h3>
+              <p className="mt-5 text-lg text-umber leading-relaxed">
+                The AI consulting market is full of thin wrappers around the same APIs. A U.S. patent means the U.S. Patent Office, after eighteen months of examination, agreed the underlying architecture is genuinely novel. That is harder to fake than any case study.
+              </p>
             </div>
+            <div className="md:col-span-5 md:col-start-8 border-l-2 border-lime pl-6 self-center">
+              <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-umber">From the founder</div>
+              <p className="mt-3 font-serif italic text-2xl md:text-3xl leading-[1.15] text-espresso">
+                You talk to me on the discovery call, the architecture call, and at 2am when something breaks. That is the product.
+              </p>
+              <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.28em] text-umber">Suhail Barot · Founder</div>
+            </div>
+          </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-stone border border-stone">
-              {[
-                { k: "Years of Engineering", v: "10+" },
-                { k: "Geographies", v: "SV · IN" },
-                { k: "U.S. Patents", v: "1 Granted" },
-                { k: "Production Systems", v: "Shipped" },
-                { k: "Industries Covered", v: "6+" },
-                { k: "Team Size", v: "Founder-led" },
-                { k: "Response Time", v: "< 24 hr" },
-                { k: "Standards", v: "Silicon Valley" },
-              ].map((i) => (
-                <div key={i.k} className="bg-bone p-6 md:p-8">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.28em] text-umber">{i.k}</div>
-                  <div className="mt-3 font-serif text-2xl md:text-3xl text-espresso leading-tight">{i.v}</div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-              <div className="md:col-span-7 border-l-2 border-lime pl-6">
-                <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-umber">From the founder</div>
-                <p className="mt-3 font-serif italic text-2xl md:text-3xl leading-[1.15] text-espresso">
-                  You talk to me on the discovery call, the architecture call, and at 2am when something breaks. That is the product.
-                </p>
-                <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.28em] text-umber">Suhail Barot · Founder</div>
-              </div>
-              <div className="md:col-span-5 flex flex-wrap gap-3 md:justify-end">
-                <Link to="/about" className="inline-flex items-center gap-2 border border-espresso text-espresso px-5 py-3 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
-                  Read the full story <ArrowRight size={14} />
-                </Link>
-                <Link to="/patents" className="inline-flex items-center gap-2 border border-espresso text-espresso px-5 py-3 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
-                  See the U.S. patent <ArrowRight size={14} />
-                </Link>
-                <button
-                  data-testid="about-discovery-cta"
-                  onClick={() => setLeadOpen(true)}
-                  className="group inline-flex items-center gap-3 bg-espresso text-bone px-5 py-3 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-terracotta transition-colors"
-                >
-                  <span className="w-[5px] h-[5px] bg-lime rounded-full group-hover:scale-150 transition-transform" />
-                  Schedule a call
-                </button>
-              </div>
-            </div>
+          <div className="mt-14 flex flex-wrap gap-4">
+            <Link to="/patents" className="inline-flex items-center gap-2 border border-espresso text-espresso px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
+              See the U.S. Patent <ArrowRight size={14} />
+            </Link>
+            <Link to="/about" className="inline-flex items-center gap-2 border border-espresso text-espresso px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
+              Read the founder story <ArrowRight size={14} />
+            </Link>
+            <button
+              data-testid="credentials-discovery-cta"
+              onClick={() => setLeadOpen(true)}
+              className="group inline-flex items-center gap-3 bg-espresso text-bone px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-terracotta transition-colors"
+            >
+              <span className="w-[5px] h-[5px] bg-lime rounded-full group-hover:scale-150 transition-transform" />
+              Schedule a Discovery Call
+            </button>
           </div>
         </div>
       </section>
