@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useSite } from "@/context/SiteContext";
 
 export default function Footer() {
@@ -7,7 +6,7 @@ export default function Footer() {
     <footer data-testid="site-footer" className="relative bg-espresso text-bone border-t border-soil">
       <div className="max-w-[1400px] mx-auto px-6 md:px-10 py-20 md:py-28">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-5">
+          <div className="md:col-span-6">
             <div className="font-serif text-5xl md:text-6xl leading-[0.95]">
               Let&apos;s get<br />
               to <span className="italic">work</span>
@@ -25,19 +24,7 @@ export default function Footer() {
             </button>
           </div>
 
-          <div className="md:col-span-3 md:col-start-7">
-            <div className="text-[11px] uppercase tracking-[0.22em] text-bone/50 mb-5">Navigate</div>
-            <ul className="space-y-3 text-base">
-              <li><Link to="/process" className="link-lime text-bone/85 hover:text-bone">Our Process</Link></li>
-              <li><Link to="/problems" className="link-lime text-bone/85 hover:text-bone">Problems</Link></li>
-              <li><Link to="/solutions" className="link-lime text-bone/85 hover:text-bone">Solutions</Link></li>
-              <li><Link to="/portfolio" className="link-lime text-bone/85 hover:text-bone">Portfolio</Link></li>
-              <li><Link to="/about" className="link-lime text-bone/85 hover:text-bone">About</Link></li>
-              <li><Link to="/patents" className="link-lime text-bone/85 hover:text-bone">Patents</Link></li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
+          <div className="md:col-span-4 md:col-start-9">
             <div className="text-[11px] uppercase tracking-[0.22em] text-bone/50 mb-5">Contact</div>
             <ul className="space-y-3 text-base">
               <li>

@@ -1,6 +1,5 @@
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useSite } from "@/context/SiteContext";
 import { FunnelTag } from "@/components/primitives";
 
@@ -34,31 +33,33 @@ const PORTFOLIO = [
     tag: "Manufacturing · Family-Owned",
     title: "AI-Powered ERP + Forecasting",
     body: "Built a custom ERP for a jewellery manufacturer, with predictive inventory forecasting, replacing a stack of spreadsheets and informal WhatsApp orders.",
-    img: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+    kind: "inventory",
+    meta: "142 SKUs · +12% forecast",
   },
   {
     tag: "FinTech · Algorithmic",
     title: "Automated Trading Platform",
     body: "Delivered an automated trading platform for a private finance firm, with custom strategies, real time analytics, and a unified risk dashboard.",
-    img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+    kind: "chart",
+    meta: "Live P&L · 24/7",
   },
   {
     tag: "E-Commerce · 300+ Brands",
     title: "All-in-One SaaS Dashboard",
     body: "Built a single dashboard that brought inventory, sales, and CRM together for an operator managing more than 300 eco-friendly brands.",
-    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+    kind: "grid",
+    meta: "300+ brands · 1 dashboard",
   },
   {
     tag: "Import-Export · B2B",
     title: "CRM & Sales Automation",
     body: "Created a CRM and sales automation system for a family-run lab goods business, covering follow-ups, quotations, and pipeline reporting.",
-    img: "https://images.unsplash.com/photo-1582719471384-894fbb16e074?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400",
+    kind: "funnel",
+    meta: "Lead → Quote → Close",
   },
 ];
 
-const PORTFOLIO_IMG = "https://images.unsplash.com/photo-1611652022419-a9419f74343d?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400";
 const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_green-trust/artifacts/lpinmwpz_ff3204e0-e7c5-4795-954a-1b8ea968ee5b~1.jpg";
-const PATENT_IMG = "https://images.unsplash.com/photo-1567886443095-e03ddfbbff0f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 
 export default function Home() {
   const { setLeadOpen } = useSite();
@@ -101,13 +102,6 @@ export default function Home() {
               Schedule a Discovery Call
               <ArrowUpRight size={14} />
             </button>
-            <Link
-              data-testid="hero-solutions-link"
-              to="/solutions"
-              className="inline-flex items-center justify-center gap-2 border border-espresso text-espresso px-7 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors"
-            >
-              See Solutions <ArrowRight size={14} />
-            </Link>
           </motion.div>
         </div>
 
@@ -157,12 +151,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-
-          <div className="mt-12">
-            <Link to="/problems" className="link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
-              See the full diagnosis <ArrowRight size={14} />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -188,10 +176,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-
-          <Link to="/problems" className="mt-14 inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-lime hover:text-bone transition-colors link-lime">
-            Read the full diagnosis <ArrowRight size={14} />
-          </Link>
         </div>
       </section>
 
@@ -220,12 +204,6 @@ export default function Home() {
                 <div className="mt-8 w-5 h-[1px] bg-lime" />
               </div>
             ))}
-          </div>
-
-          <div className="mt-12">
-            <Link to="/process" className="link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
-              Read the full methodology <ArrowRight size={14} />
-            </Link>
           </div>
         </div>
       </section>
@@ -263,12 +241,6 @@ export default function Home() {
               </div>
             ))}
           </div>
-
-          <div className="mt-12">
-            <Link to="/solutions" className="link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
-              Explore every solution <ArrowRight size={14} />
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -286,8 +258,8 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {PORTFOLIO.map((c, i) => (
               <div key={c.title} data-testid={`portfolio-${i + 1}`} className="group relative bg-bone border border-stone p-8 md:p-10 hover:border-terracotta transition-colors">
-                <div className="aspect-[16/9] w-full overflow-hidden border border-stone mb-8 relative grain">
-                  <img src={c.img} alt={c.title} className="w-full h-full object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-700" />
+                <div className="aspect-[16/9] w-full overflow-hidden border border-stone mb-8 relative">
+                  <CaseGraphic kind={c.kind} meta={c.meta} />
                   <div className="absolute top-4 left-4 bg-bone text-espresso px-3 py-1 text-[10px] uppercase tracking-[0.22em]">
                     {c.tag}
                   </div>
@@ -300,12 +272,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="mt-12">
-            <Link to="/portfolio" className="link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
-              See the full portfolio <ArrowRight size={14} />
-            </Link>
           </div>
         </div>
       </section>
@@ -343,9 +309,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <Link to="/about" className="mt-10 link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
-                The full story <ArrowRight size={14} />
-              </Link>
             </div>
           </div>
 
@@ -366,23 +329,8 @@ export default function Home() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      <section data-testid="home-credentials" className="relative py-28 md:py-36 bg-sand overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.06] mix-blend-multiply pointer-events-none">
-          <img src={PATENT_IMG} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
-          <FunnelTag stage="07 / Team Credentials" />
-          <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] text-espresso max-w-5xl">
-            The credentials behind <span className="italic text-terracotta">every line of code.</span>
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg text-umber leading-relaxed">
-            Loam is intentionally small, and intentionally senior. Every engagement is led by an engineer with a decade of Silicon Valley work and a U.S. patent to his name. No juniors learning on your time, no offshore handoffs.
-          </p>
-
-          <div className="mt-16 grid grid-cols-1 md:grid-cols-12 gap-10">
+          <div className="mt-16 md:mt-20 pt-14 border-t border-stone grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
             <div className="md:col-span-6">
               <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-terracotta">Why this matters</div>
               <h3 className="mt-4 font-serif text-3xl md:text-4xl leading-tight text-espresso">
@@ -392,33 +340,146 @@ export default function Home() {
                 The AI consulting market is full of thin wrappers around the same APIs. A U.S. patent means the U.S. Patent Office, after eighteen months of examination, agreed the underlying architecture is genuinely novel. That is harder to fake than any case study.
               </p>
             </div>
-            <div className="md:col-span-5 md:col-start-8 border-l-2 border-lime pl-6 self-center">
+            <div className="md:col-span-5 md:col-start-8 border-l-2 border-lime pl-6">
               <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-umber">From the founder</div>
               <p className="mt-3 font-serif italic text-2xl md:text-3xl leading-[1.15] text-espresso">
                 You talk to me on the discovery call, the architecture call, and at 2am when something breaks. That is the product.
               </p>
               <div className="mt-4 font-mono text-[11px] uppercase tracking-[0.28em] text-umber">Suhail Barot · Founder</div>
+              <button
+                data-testid="about-discovery-cta"
+                onClick={() => setLeadOpen(true)}
+                className="group mt-8 inline-flex items-center gap-3 bg-espresso text-bone px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-terracotta transition-colors"
+              >
+                <span className="w-[5px] h-[5px] bg-lime rounded-full group-hover:scale-150 transition-transform" />
+                Schedule a Discovery Call
+                <ArrowUpRight size={14} />
+              </button>
             </div>
-          </div>
-
-          <div className="mt-14 flex flex-wrap gap-4">
-            <Link to="/patents" className="inline-flex items-center gap-2 border border-espresso text-espresso px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
-              See the U.S. Patent <ArrowRight size={14} />
-            </Link>
-            <Link to="/about" className="inline-flex items-center gap-2 border border-espresso text-espresso px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-espresso hover:text-bone transition-colors">
-              Read the founder story <ArrowRight size={14} />
-            </Link>
-            <button
-              data-testid="credentials-discovery-cta"
-              onClick={() => setLeadOpen(true)}
-              className="group inline-flex items-center gap-3 bg-espresso text-bone px-6 py-4 text-[12px] uppercase tracking-[0.22em] font-medium hover:bg-terracotta transition-colors"
-            >
-              <span className="w-[5px] h-[5px] bg-lime rounded-full group-hover:scale-150 transition-transform" />
-              Schedule a Discovery Call
-            </button>
           </div>
         </div>
       </section>
     </div>
   );
+}
+
+function CaseGraphic({ kind, meta }) {
+  const common = { width: "100%", height: "100%", viewBox: "0 0 400 225", preserveAspectRatio: "xMidYMid meet" };
+  const bg = "#EFEBE3";
+  const ink = "#2C2621";
+  const line = "#C89B7B";
+  const umber = "#685C53";
+  const terra = "#A75D4D";
+  const lime = "#96D323";
+  const stone = "#E0DCD1";
+
+  const label = (
+    <g>
+      <line x1="24" y1="196" x2="56" y2="196" stroke={terra} strokeWidth="1" />
+      <text x="24" y="210" fontFamily="JetBrains Mono, monospace" fontSize="8" fill={umber} letterSpacing="2">
+        {meta?.toUpperCase()}
+      </text>
+    </g>
+  );
+
+  if (kind === "inventory") {
+    const cols = 14, rows = 7;
+    const terraSet = new Set([3, 8, 22, 31, 47, 56, 62, 71, 82]);
+    const limeIdx = 45;
+    return (
+      <svg {...common}><rect width="400" height="225" fill={bg} />
+        {Array.from({ length: cols * rows }).map((_, i) => {
+          const col = i % cols, row = Math.floor(i / cols);
+          const x = 28 + col * 24, y = 30 + row * 20;
+          let fill = umber, r = 3;
+          if (terraSet.has(i)) { fill = terra; r = 4; }
+          if (i === limeIdx) { fill = lime; r = 5; }
+          return <circle key={i} cx={x} cy={y} r={r} fill={fill} opacity={fill === umber ? 0.35 : 1} />;
+        })}
+        {label}
+      </svg>
+    );
+  }
+
+  if (kind === "chart") {
+    const pts = [30, 60, 45, 80, 70, 110, 95, 130, 115, 150, 135, 110, 155, 140, 180, 90, 200, 120, 225, 75, 250, 100, 275, 55, 300, 70, 325, 40, 350, 50, 376, 25];
+    const path = pts.reduce((acc, v, i) => acc + (i === 0 ? `M ${v} ` : i === 1 ? `${v}` : i % 2 === 0 ? ` L ${v} ` : `${v}`), "");
+    const area = path + ` L 376 180 L 30 180 Z`;
+    return (
+      <svg {...common}><rect width="400" height="225" fill={bg} />
+        {Array.from({ length: 8 }).map((_, i) => (
+          <line key={i} x1="28" y1={30 + i * 20} x2="376" y2={30 + i * 20} stroke={stone} strokeWidth="0.5" />
+        ))}
+        {Array.from({ length: 10 }).map((_, i) => (
+          <line key={i} x1={28 + i * 38} y1="30" x2={28 + i * 38} y2="180" stroke={stone} strokeWidth="0.5" />
+        ))}
+        <path d={area} fill={terra} opacity="0.12" />
+        <path d={path} fill="none" stroke={terra} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <circle cx="376" cy="25" r="5" fill={lime} />
+        <circle cx="376" cy="25" r="10" fill={lime} opacity="0.2" />
+        {label}
+      </svg>
+    );
+  }
+
+  if (kind === "grid") {
+    const tiles = [
+      { x: 28, y: 30, w: 90, h: 50, bars: 5, accent: false },
+      { x: 130, y: 30, w: 120, h: 50, bars: 6, accent: true },
+      { x: 262, y: 30, w: 110, h: 50, bars: 4, accent: false },
+      { x: 28, y: 92, w: 150, h: 45, bars: 7, accent: false },
+      { x: 190, y: 92, w: 90, h: 45, bars: 4, accent: false },
+      { x: 292, y: 92, w: 80, h: 45, bars: 3, accent: false },
+      { x: 28, y: 148, w: 80, h: 35, bars: 3, accent: false },
+      { x: 120, y: 148, w: 100, h: 35, bars: 5, accent: false },
+      { x: 232, y: 148, w: 70, h: 35, bars: 3, accent: false },
+      { x: 314, y: 148, w: 58, h: 35, bars: 2, accent: false },
+    ];
+    return (
+      <svg {...common}><rect width="400" height="225" fill={bg} />
+        {tiles.map((t, i) => (
+          <g key={i}>
+            <rect x={t.x} y={t.y} width={t.w} height={t.h} fill={ink} fillOpacity={t.accent ? 0 : 0.04} stroke={t.accent ? lime : line} strokeWidth={t.accent ? 2 : 1} />
+            <circle cx={t.x + 8} cy={t.y + 10} r="2" fill={t.accent ? lime : umber} />
+            {Array.from({ length: t.bars }).map((_, b) => (
+              <rect key={b} x={t.x + 8 + b * 10} y={t.y + t.h - 8 - (b % 3 + 1) * 6} width="5" height={(b % 3 + 1) * 6} fill={t.accent ? terra : umber} opacity={t.accent ? 0.8 : 0.4} />
+            ))}
+          </g>
+        ))}
+        {label}
+      </svg>
+    );
+  }
+
+  if (kind === "funnel") {
+    const steps = [
+      { label: "LEAD", w: 340, y: 40, count: "1,240" },
+      { label: "QUOTE", w: 260, y: 80, count: "312" },
+      { label: "NEGOTIATION", w: 180, y: 120, count: "84" },
+      { label: "CLOSE", w: 100, y: 160, count: "31" },
+    ];
+    return (
+      <svg {...common}><rect width="400" height="225" fill={bg} />
+        {steps.map((s, i) => {
+          const x = (400 - s.w) / 2;
+          const accent = i === 2;
+          return (
+            <g key={i}>
+              <rect x={x} y={s.y} width={s.w} height="24" fill={accent ? terra : ink} fillOpacity={accent ? 0.85 : 0.06} stroke={accent ? terra : line} strokeWidth="1" />
+              <text x={x + 10} y={s.y + 16} fontFamily="JetBrains Mono, monospace" fontSize="9" fill={accent ? bg : umber} letterSpacing="2">
+                {s.label}
+              </text>
+              <text x={x + s.w - 10} y={s.y + 16} textAnchor="end" fontFamily="Gambetta, serif" fontSize="14" fill={accent ? bg : ink}>
+                {s.count}
+              </text>
+              {accent && <circle cx={x + s.w + 14} cy={s.y + 12} r="4" fill={lime} />}
+            </g>
+          );
+        })}
+        {label}
+      </svg>
+    );
+  }
+
+  return <svg {...common}><rect width="400" height="225" fill={bg} /></svg>;
 }
