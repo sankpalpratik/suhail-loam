@@ -1,7 +1,7 @@
 import { PageHero, Section } from "@/components/primitives";
 import { useSite } from "@/context/SiteContext";
 
-const FOUNDER_IMG = "https://images.pexels.com/photos/19747906/pexels-photo-19747906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1400&w=1200";
+const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_green-trust/artifacts/lpinmwpz_ff3204e0-e7c5-4795-954a-1b8ea968ee5b~1.jpg";
 
 const TIMELINE = [
   { y: "2014 to 2018", t: "Early Silicon Valley years", b: "First production systems at venture-backed startups. A crash course in the discipline of shipping to real users, on real servers, with real money at stake." },

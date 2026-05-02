@@ -19,13 +19,15 @@ const PROBLEMS = [
 ];
 
 const SOLUTIONS = [
-  { t: "Custom ERP & Automation", stat: "30%", unit: "drop in ops cost", solves: "Spreadsheet chaos, manual purchase flows, no single source of truth." },
-  { t: "AI Customer Service", stat: "80%", unit: "tier-1 queries handled", solves: "Support backlogs, slow response times, generic SaaS bots that miss context." },
-  { t: "Marketing & Sales AI", stat: "300%", unit: "avg. automation ROI", solves: "Leaky pipelines, inconsistent follow-ups, attribution you don't trust." },
-  { t: "Operations & Logistics", stat: "50%", unit: "inventory cost cut", solves: "Demand forecasting by gut feel, route inefficiencies, hidden anomalies." },
-  { t: "Data Analytics", stat: "25%", unit: "faster decisions", solves: "Reports that nobody opens, conflicting numbers, no semantic layer." },
-  { t: "Social & Creatives", stat: "40%", unit: "higher conversion", solves: "Marketing velocity stuck behind product, generic creative, slow A/B." },
+  { t: "Custom ERP & Automation", stat: "30%", unit: "drop in ops cost", solves: "Spreadsheet chaos, manual purchase flows, no single source of truth.", problemTitle: "Spreadsheets running the business" },
+  { t: "AI Customer Service", stat: "80%", unit: "tier-1 queries handled", solves: "Support backlogs, slow response times, generic SaaS bots that miss context.", problemTitle: "Support buried in tier-1 queries" },
+  { t: "Marketing & Sales AI", stat: "300%", unit: "avg. automation ROI", solves: "Leaky pipelines, inconsistent follow-ups, attribution you don't trust.", problemTitle: "Pipelines leaking at every stage" },
+  { t: "Operations & Logistics", stat: "50%", unit: "inventory cost cut", solves: "Demand forecasting by gut feel, route inefficiencies, hidden anomalies.", problemTitle: "Forecasting on gut feel" },
+  { t: "Data Analytics", stat: "25%", unit: "faster decisions", solves: "Reports that nobody opens, conflicting numbers, no semantic layer.", problemTitle: "Reports nobody actually opens" },
+  { t: "Social & Creatives", stat: "40%", unit: "higher conversion", solves: "Marketing velocity stuck behind product, generic creative, slow A/B.", problemTitle: "Marketing can't keep up with product" },
 ];
+
+const PROSPECT_PROBLEMS = [...SOLUTIONS].reverse();
 
 const PORTFOLIO = [
   { tag: "Manufacturing · Family-Owned", title: "AI-Powered ERP + Forecasting", body: "Built a custom ERP for a jewellery manufacturer, with predictive inventory forecasting, replacing a stack of spreadsheets and informal WhatsApp orders." },
@@ -35,7 +37,7 @@ const PORTFOLIO = [
 ];
 
 const PORTFOLIO_IMG = "https://images.unsplash.com/photo-1588847021877-29037eb00cb3?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400";
-const FOUNDER_IMG = "https://images.pexels.com/photos/19747906/pexels-photo-19747906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=1200&w=1200";
+const FOUNDER_IMG = "https://customer-assets.emergentagent.com/job_green-trust/artifacts/lpinmwpz_ff3204e0-e7c5-4795-954a-1b8ea968ee5b~1.jpg";
 const PATENT_IMG = "https://images.unsplash.com/photo-1567886443095-e03ddfbbff0f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1200";
 
 export default function Home() {
@@ -107,14 +109,51 @@ export default function Home() {
         </div>
       </section>
 
+      <section data-testid="home-prospect-problems" className="relative py-28 md:py-36 border-b border-stone">
+        <div className="max-w-[1400px] mx-auto px-6 md:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16">
+            <div className="md:col-span-6">
+              <FunnelTag stage="01 / Problems you might have" />
+              <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
+                Any of these <span className="italic text-terracotta">sound familiar?</span>
+              </h2>
+            </div>
+            <div className="md:col-span-5 md:col-start-8 flex items-end">
+              <p className="text-lg text-umber max-w-md">
+                These are the patterns we see on almost every first call. If two or three of them sound like your business, the rest of this page is probably worth reading carefully.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-l border-stone">
+            {PROSPECT_PROBLEMS.map((p, i) => (
+              <div key={p.t} data-testid={`prospect-problem-${i + 1}`} className="border-r border-b border-stone p-10 bg-bone hover:bg-sand transition-colors group">
+                <div className="flex items-start justify-between">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-umber">0{i + 1}</div>
+                  <div className="w-6 h-px bg-lime mt-3 group-hover:w-12 transition-all" />
+                </div>
+                <h3 className="mt-8 font-serif text-2xl md:text-3xl text-espresso leading-tight">{p.problemTitle}</h3>
+                <p className="mt-5 text-umber text-base leading-relaxed">{p.solves}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12">
+            <Link to="/problems" className="link-lime inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.22em] text-espresso">
+              See the full diagnosis <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section data-testid="home-problems" className="relative bg-espresso text-bone py-28 md:py-40 overflow-hidden">
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
-          <FunnelTag stage="01 / Problems" />
+          <FunnelTag stage="02 / Why you haven't fixed this already" />
           <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] max-w-4xl">
-            Why most AI projects stall <span className="italic text-lime">before</span> they ship.
+            You have probably tried tech for this. <span className="italic text-lime">Here&apos;s</span> why it didn&apos;t stick.
           </h2>
           <p className="mt-6 max-w-xl text-bone/70 text-lg">
-            The technology is usually fine. The way the work is scoped, priced, and managed is where things quietly go wrong. These are the four we see most often.
+            These problems aren&apos;t new. The reason they keep showing up is rarely the technology itself. It is how the work gets scoped, priced, and managed.
           </p>
 
           <div className="mt-20 grid grid-cols-1 md:grid-cols-2 gap-px bg-soil">
@@ -140,7 +179,7 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-16">
             <div className="md:col-span-5">
-              <FunnelTag stage="02 / Our Process" />
+              <FunnelTag stage="04 / Our Process" />
               <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
                 How we actually <span className="italic text-terracotta">run an engagement.</span>
               </h2>
@@ -177,7 +216,7 @@ export default function Home() {
             <div className="md:col-span-6">
               <FunnelTag stage="03 / Solutions" />
               <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
-                Six places we can move <span className="italic text-terracotta">the numbers</span>.
+                What it looks like when <span className="italic text-terracotta">we fix them.</span>
               </h2>
             </div>
             <div className="md:col-span-5 md:col-start-8 flex items-end">
@@ -217,7 +256,7 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto px-6 md:px-10">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-14">
             <div className="md:col-span-7">
-              <FunnelTag stage="04 / Portfolio" />
+              <FunnelTag stage="05 / Portfolio" />
               <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
                 A few of the systems <span className="italic">we have built</span> and shipped.
               </h2>
@@ -263,7 +302,7 @@ export default function Home() {
             </div>
           </div>
           <div className="md:col-span-6 md:col-start-7">
-            <FunnelTag stage="05 / About" />
+            <FunnelTag stage="06 / About" />
             <h2 className="mt-6 font-serif text-5xl md:text-6xl leading-[0.95] text-espresso">
               Ten years of engineering, <span className="italic text-terracotta">one founder.</span>
             </h2>
@@ -295,7 +334,7 @@ export default function Home() {
           <img src={PATENT_IMG} alt="" className="w-full h-full object-cover" />
         </div>
         <div className="max-w-[1400px] mx-auto px-6 md:px-10 relative">
-          <FunnelTag stage="06 / Team Credentials" />
+          <FunnelTag stage="07 / Team Credentials" />
           <h2 className="mt-6 font-serif text-5xl md:text-7xl leading-[0.95] text-espresso max-w-5xl">
             The credentials behind <span className="italic text-terracotta">every line of code.</span>
           </h2>
